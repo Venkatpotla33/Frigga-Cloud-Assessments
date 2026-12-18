@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pipeline - Job Application Tracker</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header><div><span class="eyebrow">CAREER COMMAND CENTER</span><h1>Pipeline</h1></div><button id="logout" hidden>Sign out</button></header>
+    <section id="auth">
+      <div class="card auth-card">
+        <h2 id="authTitle">Sign in</h2>
+        <div id="authError" class="error" role="alert"></div>
+        <form id="authForm"><input name="name" placeholder="Name" hidden><input name="email" type="email" placeholder="Email" required><input name="password" type="password" minlength="8" placeholder="Password" required><button type="submit">Continue</button></form>
+        <button class="link" id="authToggle">Create an account</button>
+      </div>
+    </section>
+    <section id="dashboard" hidden>
+      <div class="toolbar"><div><label for="search">Search</label><input id="search" placeholder="Company or role"></div><div><label for="statusFilter">Stage</label><select id="statusFilter"><option>All</option><option>Saved</option><option>Applied</option><option>Interview</option><option>Offer</option><option>Rejected</option></select></div><button id="add">Add application</button></div>
+      <div id="stats" class="stats"></div>
+      <div class="table-wrap"><table><thead><tr><th>Company</th><th>Role</th><th>Stage</th><th>Applied</th><th>Location</th><th></th></tr></thead><tbody id="rows"></tbody></table><div id="empty" hidden>No applications found.</div></div>
+    </section>
+  </main>
+  <dialog id="formDialog"><form id="applicationForm" method="dialog"><h2 id="formTitle">Add application</h2><div class="grid"><label>Company<input name="company" required></label><label>Role<input name="role" required></label><label>Stage<select name="status"><option>Saved</option><option>Applied</option><option>Interview</option><option>Offer</option><option>Rejected</option></select></label><label>Applied date<input name="appliedDate" type="date"></label><label>Location<input name="location"></label><label>Salary<input name="salary" type="number" min="0"></label><label class="wide">Job link<input name="jobLink" type="url"></label><label class="wide">Notes<textarea name="notes"></textarea></label></div><div class="error" id="formError"></div><menu><button value="cancel" id="cancelForm" type="button">Cancel</button><button type="submit">Save</button></menu></form></dialog>
+  <script src="/app.js"></script>
+</body>
+</html>
