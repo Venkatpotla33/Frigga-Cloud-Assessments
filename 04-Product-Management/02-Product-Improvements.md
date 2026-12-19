@@ -1,4 +1,4 @@
-# Product Improvement Opportunities
+# Product Improvements
 
 Impact and feasibility use a 1–5 scale.
 

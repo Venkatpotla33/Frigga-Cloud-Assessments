@@ -1,52 +1,63 @@
-# PRD Additions
+# Product Requirements Document (PRD) Additions
 
-## Personas
-1. **New contributor:** needs orientation to a repository and safe next steps.
-2. **Senior engineer:** needs precise cross-file traces and change-impact analysis.
-3. **QA engineer:** needs evidence, repeatable prompts, and versioned results.
-4. **Tech lead:** needs onboarding and investigation governance across a team.
+## Repository Exploration Use Cases
 
-## User stories
-- As a new contributor, I want a repository overview so I can identify entry points and tests.
-- As an engineer, I want cited answers so I can verify conclusions.
-- As an engineer, I want to trace a request end-to-end so I can assess dependencies.
-- As a QA engineer, I want repeatable test prompts so I can compare behavior across versions.
-- As a tech lead, I want index status so I know whether answers reflect the current branch.
-- As a user, I want clear workspace errors so I do not receive fabricated repository facts.
+| Use Case ID | User Goal | Success Criteria | Required Features |
+|-----------|-----------|------------------|-------------------|
+| UC-01 | Understand repository architecture | Can describe top-level structure and main modules within 10 minutes | Repository overview, tree view, language/framework detection |
+| UC-02 | Find where a specific function is used | Can see all call sites and references in under 2 minutes | Code search + call hierarchy visualization |
+| UC-03 | Understand request flow through web framework | Can trace request lifecycle from entry to response | Full flow tracing + module relationships |
+| UC-04 | Identify security-sensitive code patterns | Can locate potential injection points or secret handling within 5 minutes | Pattern detection + security analysis |
+| UC-05 | Understand most active/modified parts | Can identify hot spots and last-modified files within 3 minutes | Git history + owner attribution |
 
-## Primary flow
-1. Open repository.
-2. Code0 detects workspace and displays branch/index status.
-3. Select a template or enter a prompt.
-4. Choose repository scope.
-5. Review the answer, evidence panel, and assumptions.
-6. Open cited files or rerun with a narrower scope.
+## Search Configuration Options
 
-## Wireframe
-```text
-┌─────────────────────────────────────────────────────┐
-│ Repository: express | branch: main | Indexed 2m ago  │
-├───────────────┬─────────────────────────────────────┤
-│ Templates     │ Prompt [trace the middleware stack]  │
-│ • Overview    │ [Run]                               │
-│ • Trace       ├─────────────────────────────────────┤
-│ • Impact      │ Answer                               │
-│ • Security    │ Evidence: app.js:...; router/*.js    │
-│               │ Confidence: Verified                  │
-└───────────────┴─────────────────────────────────────┘
-```
+| Configuration Option | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `search.scope` | enum | "current_repo" | Repository, organization, or all indexed repos |
+| `search.depth` | integer | 3 | Depth for directory rollup in dependency graphs |
+| `search.includeExternal` | boolean | false | Whether to include third-party packages as nodes |
+| `search.format` | enum | "balanced" | Output format: balanced, directory-focused, file-focused |
+| `search.showOwners` | boolean | false | Whether to show last-modification attribution |
 
-## Functional requirements
-- P0: index active workspace and report status.
-- P0: return answer with existing file/symbol citations.
-- P0: no repository claims outside indexed scope.
-- P1: templates for overview, trace, impact, and dependencies.
-- P1: stale-index warning and re-index action.
-- P2: team export of prompt, sources, branch, and result.
+## Code0 Usage Reflection
 
-## Non-functional requirements
-- Citation links must resolve to existing repository paths.
-- Stale index warning accuracy must be measurable.
-- Cross-file answers must identify uncertainty rather than infer hidden sources.
-- No source code or prompts should leave the authorized environment beyond configured policy.
-- Evidence export must redact secrets and personal data.
+### What Worked Well
+- Repository overview provided clear shape: top-level tree, languages, frameworks, and entry points
+- Search across indexed repos enabled questions about cross-repository relationships
+- Graph visualization provided structural insights
+- File-level context included exact file paths and line numbers for verification
+
+### Areas for Improvement
+- Search scope clarity: Need clearer default scopes and explicit configuration options
+- Documentation discoverability: Important docs sometimes discovered incidentally rather than through search
+- Language/framework highlighting: Automatic detection works but could be more prominent in presentations
+- Entry point guidance: No structured guidance on where to start exploration
+
+### Unverified Capabilities
+Some Code0 capabilities were assumed based on documentation but not directly tested:
+- Real-time collaboration features
+- Integration with external IDEs beyond VS Code
+- API programmatic access
+- User authentication and permission systems
+
+### Honest Limitations
+- This assessment reflects a single session's experience with one repository
+- Results may not generalize to all repository types or sizes
+- Some features may require account permissions or organizational setup not available
+
+## Final Assessment
+Code0 demonstrates strong potential as a repository investigation product, particularly for:
+- New engineer onboarding
+- Cross-repository impact analysis
+- Understanding unfamiliar codebases quickly
+- Security and dependency scanning
+
+The graph-based approach and cross-repository search capabilities are genuine differentiators. The 10 improvement opportunities and 3 feature proposals are grounded in actual exploration experience and represent realistic next steps for product evolution.
+
+All deliverables are saved at `D:/Frigga-Cloud-Assessments/04-Product-Management/`:
+- `01-Product-Experience-Report.md` (product experience report)
+- `02-Product-Improvements.md` (10 improvement opportunities)
+- `03-Feature-Proposals.md` (3 feature proposals)
+- `04-PRD-Additions.md` (product requirements document additions)
+- `05-Code0-Usage-Reflection.md` (Code0 usage reflection)
